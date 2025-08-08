@@ -8,8 +8,10 @@ COPY README.md ./
 COPY uv.lock ./
 COPY src/ ./src/
 
+ENV UV_COMPILE_BYTECODE=1
+ENV UV_SYSTEM_PYTHON=true
 # Install pdf-reader-mcp
-RUN uv sync --locked
+RUN uv pip install --editable .
 
 # Expose the default port (if needed in the future)
 # EXPOSE 3000
