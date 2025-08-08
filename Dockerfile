@@ -1,16 +1,15 @@
-FROM python:3.13-slim
+FROM ghcr.io/astral-sh/uv:python3.13-alpine
 
 WORKDIR /app
 
 # Install dependencies
 COPY pyproject.toml ./
+COPY README.md ./
 COPY uv.lock ./
 COPY src/ ./src/
 
-# Install uv package manager and pdf-reader-mcp
-RUN pip install uv && \
-    uv pip install --no-cache-dir -e . && \
-    pip uninstall -y uv
+# Install pdf-reader-mcp
+RUN uv sync --locked
 
 # Expose the default port (if needed in the future)
 # EXPOSE 3000
